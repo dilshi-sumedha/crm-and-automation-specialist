@@ -362,7 +362,6 @@ a{color:inherit}
 /* ============================================================ CONTACT: iMessage-style chat */
 .contact{text-align:center}
 .contact .contact-intro{max-width:46ch;margin:16px auto 0;font-size:clamp(1rem,1.4vw,1.1rem)}
-.contact .work-links{justify-content:center}
 .contact .foot,.contact .contact-foot{text-align:center}
 .chat-start{display:inline-flex;align-items:center;gap:10px;margin-top:30px;border:none;cursor:pointer;
   font:inherit;font-weight:600;font-size:1rem;color:#fff;padding:15px 28px;border-radius:100px;
@@ -429,6 +428,43 @@ a{color:inherit}
 .chat.done .chat-bar{display:none}
 .chat-log{height:min(340px,44vh)}
 @media (prefers-reduced-motion:reduce){ .chat,.msg,.typing,.typing i{animation:none!important} .chat-log{scroll-behavior:auto} }
+
+/* ============================================================ SITE FOOTER (full-width glass bar, shared across portfolios) */
+/* full-width glass bar, edge to edge: frosted and see-through with a bright top edge */
+.site-foot{position:relative;z-index:1;margin-top:clamp(30px,5vw,60px);font-size:.84rem;color:var(--ink-soft);
+  background:linear-gradient(180deg,rgba(255,255,255,.6) 0%,rgba(255,255,255,.3) 60%,rgba(207,234,251,.4) 100%);
+  backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+  border-top:1px solid rgba(255,255,255,.85);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 -20px 50px -30px rgba(27,41,120,.4)}
+/* soft light reflection across the top of the glass */
+.site-foot::before{content:"";position:absolute;inset:0 0 auto 0;height:50%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0))}
+.site-foot-inner{position:relative;max-width:1180px;margin:0 auto;padding:clamp(30px,3.4vw,44px) 28px;
+  display:flex;align-items:center;gap:clamp(20px,3vw,40px)}
+.site-foot-mark{font-family:var(--display);font-weight:400;letter-spacing:-.02em;font-size:1.05rem;color:var(--ink);text-decoration:none;white-space:nowrap;
+  padding:6px clamp(20px,3vw,36px) 6px 0;border-right:1px solid var(--line)}
+.site-foot-mark b{font-weight:500}
+.site-foot-mid{flex:1;min-width:0}
+.site-foot-links{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:.88rem;font-weight:500}
+.site-foot-links a{position:relative;color:var(--ink-soft);text-decoration:none;padding:4px 0;transition:color .25s}
+.site-foot-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.site-foot-links a:hover,.site-foot-links a[aria-current]{color:var(--ink)}
+.site-foot-links a:hover::after,.site-foot-links a[aria-current]::after{transform:scaleX(1)}
+.site-foot-copy{margin-top:8px;font-size:.76rem;color:var(--ink-faint);letter-spacing:.02em}
+.site-foot-end{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.site-foot-social{display:flex;gap:10px}
+.site-foot-social a{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.7);border:1px solid var(--line);transition:background .25s ease,border-color .25s ease,transform .25s ease}
+.site-foot-social a:hover{background:#fff;border-color:var(--ink-faint);transform:translateY(-2px)}
+.site-foot-social svg{width:18px;height:18px;fill:var(--ink)}
+.site-foot a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+@media (max-width:760px){
+  .site-foot-inner{flex-direction:column;align-items:center;text-align:center;padding:30px 20px}
+  .site-foot-mark{border-right:none;padding:0}
+  .site-foot-links{justify-content:center}
+  .site-foot-end{align-items:center}
+}
+.slide .site-foot{margin-top:0;flex:none}
 </style>
 </head>
 <body>
@@ -628,7 +664,7 @@ a{color:inherit}
   <!-- ===== SLIDE 7 · Contact ===== -->
   <section class="slide slide-tight" id="contact">
     <div class="slide-inner">
-      <footer class="contact reveal">
+      <div class="contact reveal">
         <h2>Let's connect</h2>
 
         <p class="contact-intro">Open to freelance projects, consulting, and CRM-related opportunities. Send a message — I usually reply within 24 hours.</p>
@@ -656,10 +692,30 @@ a{color:inherit}
           </form>
         </section>
 
-        <style>.work-links{margin-top:clamp(28px,5vh,48px);display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:8px 10px;font-size:.85rem}.work-links span{color:var(--ink-faint);letter-spacing:.04em;margin-right:4px}.work-links a{color:var(--ink);text-decoration:none;padding:6px 14px;border:1px solid rgba(27,41,120,.18);border-radius:999px;transition:background .2s,border-color .2s}.work-links a:hover,.work-links a:focus-visible{background:rgba(132,205,238,.25);border-color:#84cdee}.work-links a[aria-current]{background:#1B2978;color:#fff;border-color:#1B2978;pointer-events:none}</style><nav class="work-links" aria-label="My portfolios"><span>More of my work</span><a href="https://dilshi-sumedha.github.io/crm-and-automation-specialist/" aria-current="page">CRM &amp; Automation</a><a href="https://dilshi-sumedha.github.io/Lead-generation-specialist/">Lead Generation</a><a href="https://dilshi-sumedha.github.io/Email-marketing/">Email Marketing</a><a href="https://dilshi-sumedha.github.io/Marketing-Automation/">Marketing Automation</a></nav>
-        <p class="foot">© 2026 Dilshi Sumedha · CRM &amp; Automation Specialist</p>
-      </footer>
+      </div>
     </div>
+    <footer class="site-foot">
+      <div class="site-foot-inner">
+        <a class="site-foot-mark" href="#top"><b>Dilshi</b> Sumedha</a>
+        <div class="site-foot-mid">
+          <nav class="site-foot-links" aria-label="My portfolios">
+            <a href="https://dilshi-sumedha.github.io/Marketing-Automation/">Automation</a>
+            <a href="https://dilshi-sumedha.github.io/Lead-generation-specialist/">Lead Gen</a>
+            <a href="https://dilshi-sumedha.github.io/crm-and-automation-specialist/" aria-current="page">CRM</a>
+            <a href="https://dilshi-sumedha.github.io/Email-marketing/">Email Marketing</a>
+          </nav>
+          <p class="site-foot-copy">© 2026 Dilshi Sumedha. All rights reserved.</p>
+        </div>
+        <div class="site-foot-end">
+          <div class="site-foot-social">
+              <a href="https://github.com/dilshi-sumedha" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+              <a href="https://www.linkedin.com/in/dilshi-sumedha-8b233a220" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+              <a href="https://n8n.io/creators/sumedha/" target="_blank" rel="noopener" aria-label="n8n" title="n8n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4737 5.6842c-1.1772 0-2.1663.8051-2.4468 1.8947h-2.8955c-1.235 0-2.289.893-2.492 2.111l-.1038.623a1.263 1.263 0 0 1-1.246 1.0555H11.289c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947s-2.1663.8051-2.4467 1.8947H4.973c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947C1.1311 9.4737 0 10.6047 0 12s1.131 2.5263 2.5263 2.5263c1.1772 0 2.1663-.8051 2.4468-1.8947h1.4223c.2804 1.0896 1.2696 1.8947 2.4467 1.8947 1.1772 0 2.1663-.8051 2.4468-1.8947h1.0008a1.263 1.263 0 0 1 1.2459 1.0555l.1038.623c.203 1.218 1.257 2.111 2.492 2.111h.3692c.2804 1.0895 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263c-1.1772 0-2.1664.805-2.4468 1.8947h-.3692a1.263 1.263 0 0 1-1.246-1.0555l-.1037-.623A2.52 2.52 0 0 0 13.9607 12a2.52 2.52 0 0 0 .821-1.4794l.1038-.623a1.263 1.263 0 0 1 1.2459-1.0555h2.8955c.2805 1.0896 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263m0 1.2632a1.263 1.263 0 0 1 1.2631 1.2631 1.263 1.263 0 0 1-1.2631 1.2632 1.263 1.263 0 0 1-1.2632-1.2632 1.263 1.263 0 0 1 1.2632-1.2631M2.5263 10.7368A1.263 1.263 0 0 1 3.7895 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 1.2632 12a1.263 1.263 0 0 1 1.2631-1.2632m6.3158 0A1.263 1.263 0 0 1 10.1053 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 7.579 12a1.263 1.263 0 0 1 1.2632-1.2632m10.1053 3.7895a1.263 1.263 0 0 1 1.2631 1.2632 1.263 1.263 0 0 1-1.2631 1.2631 1.263 1.263 0 0 1-1.2632-1.2631 1.263 1.263 0 0 1 1.2632-1.2632"/></svg></a>
+              <a href="https://medium.com/@dilshisumedha17" target="_blank" rel="noopener" aria-label="Medium" title="Medium"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="6.8" cy="12" rx="6.8" ry="6.8"/><ellipse cx="17.4" cy="12" rx="3.4" ry="6.4"/><ellipse cx="22.6" cy="12" rx="1.3" ry="5.8"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </footer>
   </section>
 
 </main>
