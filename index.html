@@ -502,6 +502,26 @@ a{color:inherit}
   .site-foot-end{align-items:center}
 }
 .slide .site-foot{margin-top:0;flex:none}
+
+/* floating chat button: sits in the bottom-right corner and takes visitors to Let's connect.
+   It appears once you scroll past the hero and steps aside while the contact card is on screen. */
+.chat-fab{position:fixed;z-index:900;right:max(24px,calc(env(safe-area-inset-right) + 16px));bottom:max(24px,calc(env(safe-area-inset-bottom) + 16px));
+  width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;
+  background:linear-gradient(180deg,#26358a 0%,#151f5e 60%,#0f174a 100%);border:1px solid rgba(255,255,255,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 14px 30px -12px rgba(27,41,120,.7),0 0 0 1px rgba(27,41,120,.08);
+  opacity:0;visibility:hidden;transform:translateY(14px) scale(.9);
+  transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s linear .35s,box-shadow .3s ease}
+.chat-fab.show{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s,box-shadow .3s ease}
+.chat-fab svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.chat-fab::before{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid #0A84FF;opacity:0;pointer-events:none;animation:fab-ping 3.6s ease-out infinite 1s}
+.chat-fab:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 18px 36px -12px rgba(10,132,255,.6),0 0 0 1px rgba(27,41,120,.08)}
+.chat-fab:hover svg{transform:rotate(-10deg) scale(1.06)}
+.chat-fab:active{transform:scale(.94)}
+.chat-fab:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+@keyframes fab-ping{0%{opacity:.7;transform:scale(1)}60%,100%{opacity:0;transform:scale(1.45)}}
+@media (max-width:720px){.chat-fab{width:52px;height:52px;right:max(16px,calc(env(safe-area-inset-right) + 12px));bottom:max(16px,calc(env(safe-area-inset-bottom) + 12px))}
+  .chat-fab svg{width:24px;height:24px}}
+@media (prefers-reduced-motion:reduce){.chat-fab,.chat-fab.show{transition:opacity .2s ease,visibility 0s}.chat-fab{transform:none}.chat-fab::before{animation:none}}
 </style>
 </head>
 <body>
@@ -758,6 +778,11 @@ a{color:inherit}
   </section>
 
 </main>
+
+<a class="chat-fab" id="chat-fab" href="#contact" aria-label="Let's connect: start a conversation">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c4.7 0 8.5 3.2 8.5 7.2s-3.8 7.2-8.5 7.2c-.9 0-1.8-.1-2.6-.3L5 19.8l1.1-3.6C4.4 14.9 3.5 12.9 3.5 10.7c0-4 3.8-7.2 8.5-7.2z"/><path d="M8.4 10.8h.01M12 10.8h.01M15.6 10.8h.01" stroke-width="2.4"/></svg>
+</a>
+
 
 <div class="lightbox" aria-hidden="true"><img alt=""><img alt="" hidden></div>
 
@@ -1025,6 +1050,34 @@ a{color:inherit}
     });
   }, {threshold:0.55});
   slides.forEach(function(s){ slideIO.observe(s); });
+})();
+</script>
+<script>
+/* floating chat button: shows once you leave the first slide, hides while Let's connect is on screen,
+   and takes you there with the Start a conversation button selected */
+(function(){
+  var fab = document.getElementById('chat-fab');
+  var contact = document.getElementById('contact');
+  var start = document.getElementById('chat-start');
+  var deck = document.querySelector('main.deck');
+  if(!fab || !contact) return;
+  var scroller = (deck && /(auto|scroll)/.test(getComputedStyle(deck).overflowY)) ? deck : null;
+  var contactOnScreen = false;
+  function pos(){ return scroller ? scroller.scrollTop : (window.scrollY || document.documentElement.scrollTop); }
+  function update(){ fab.classList.toggle('show', pos() > window.innerHeight * 0.5 && !contactOnScreen); }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ contactOnScreen = es[0].isIntersecting; update(); }, {threshold:0.25}).observe(contact);
+  }
+  (scroller || window).addEventListener('scroll', update, {passive:true});
+  window.addEventListener('resize', update);
+  update();
+  fab.addEventListener('click', function(e){
+    e.preventDefault();
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    contact.scrollIntoView({behavior: calm ? 'auto' : 'smooth', block:'start'});
+    var target = (start && !start.hidden) ? start : document.getElementById('chat-input');
+    if(target) setTimeout(function(){ target.focus({preventScroll:true}); }, calm ? 0 : 800);
+  });
 })();
 </script>
 </body>
