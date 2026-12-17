@@ -300,6 +300,10 @@ a{color:inherit}
 .send svg{width:18px;height:18px;stroke:#fff;stroke-width:1.8;fill:none;stroke-linejoin:round}
 .form-note{min-height:1.2em;font-size:.86rem;color:var(--ink-soft)}
 .form-note:empty{display:none}
+.form-note[data-state="ok"]{color:#15803d;font-weight:500}
+.form-note[data-state="error"]{color:#c2410c;font-weight:500}
+.send:disabled{opacity:.7;cursor:progress;transform:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 /* reach-me cards */
 .reach{display:grid;gap:14px}
@@ -565,9 +569,11 @@ a{color:inherit}
               <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
             </div>
             <label class="field"><span>Message</span><textarea name="message" rows="4" required></textarea></label>
+            <!-- spam trap: hidden from people, bots tick it and Web3Forms drops the message -->
+            <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
             <button class="send" type="submit">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
-              Send Message
+              <span class="send-label">Send Message</span>
             </button>
             <p class="form-note" aria-live="polite"></p>
           </form>
@@ -657,19 +663,54 @@ a{color:inherit}
     document.querySelector('.deck').addEventListener('scroll', hide, {passive:true});
   })();
 
-  /* contact form: no server, so hand the message to the visitor's email app */
+  /* contact form: sends name, email and message to Web3Forms, which emails them to the inbox
+     tied to the access key (free plan). The key is meant to be public, so it is fine in page code.
+     Until a key is set, the form falls back to opening the visitor's email app. */
   (function(){
+    var WEB3FORMS_KEY = 'e1990bd0-90bc-4c83-8b69-b58bbb3be46f';
+    var INBOX = 'dilshisumedha17@gmail.com';
     var form = document.getElementById('contact-form');
     if(!form) return;
     var note = form.querySelector('.form-note');
+    var btn = form.querySelector('.send');
+    var label = btn.querySelector('.send-label');
+    function say(text, kind){ note.textContent = text; note.dataset.state = kind || ''; }
+
     form.addEventListener('submit', function(e){
       e.preventDefault();
       if(!form.reportValidity()) return;
       var name = form.name.value.trim(), email = form.email.value.trim(), msg = form.message.value.trim();
-      var subject = 'Portfolio enquiry from ' + name;
-      var body = msg + '\n\n— ' + name + ' (' + email + ')';
-      window.location.href = 'mailto:dilshisumedha17@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      note.textContent = 'Opening your email app… If nothing happens, email dilshisumedha17@gmail.com directly.';
+      var subject = 'New portfolio message from ' + name;
+
+      if(WEB3FORMS_KEY.indexOf('YOUR_') === 0){
+        window.location.href = 'mailto:' + INBOX + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(msg + '\n\n' + name + ' (' + email + ')');
+        say('Opening your email app. If nothing happens, email ' + INBOX + ' directly.');
+        return;
+      }
+
+      btn.disabled = true; label.textContent = 'Sending…'; say('');
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: subject,
+          from_name: 'CRM & Automation portfolio',
+          name: name, email: email, message: msg,
+          replyto: email,
+          botcheck: form.botcheck.checked
+        })
+      })
+      .then(function(r){ return r.json().catch(function(){ return {success:false}; }); })
+      .then(function(res){
+        if(!res.success) throw new Error(res.message || 'failed');
+        form.reset();
+        say('Thanks, ' + name.split(' ')[0] + '! Your message is on its way. I usually reply within 24 hours.', 'ok');
+      })
+      .catch(function(){
+        say('Sorry, that didn\'t send. Please try again, or email ' + INBOX + ' directly.', 'error');
+      })
+      .then(function(){ btn.disabled = false; label.textContent = 'Send Message'; });
     });
   })();
 
