@@ -358,6 +358,77 @@ a{color:inherit}
   .marquee-track li[aria-hidden="true"]{display:none}
   .marquee{-webkit-mask-image:none;mask-image:none}
 }
+
+/* ============================================================ CONTACT: iMessage-style chat */
+.contact{text-align:center}
+.contact .contact-intro{max-width:46ch;margin:16px auto 0;font-size:clamp(1rem,1.4vw,1.1rem)}
+.contact .work-links{justify-content:center}
+.contact .foot,.contact .contact-foot{text-align:center}
+.chat-start{display:inline-flex;align-items:center;gap:10px;margin-top:30px;border:none;cursor:pointer;
+  font:inherit;font-weight:600;font-size:1rem;color:#fff;padding:15px 28px;border-radius:100px;
+  background:#0A84FF;box-shadow:0 18px 34px -18px rgba(10,132,255,.9);
+  transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,opacity .3s ease}
+.chat-start:hover{transform:translateY(-2px);box-shadow:0 22px 40px -18px rgba(10,132,255,1)}
+.chat-start svg{width:20px;height:20px;fill:#fff}
+.chat-start[hidden]{display:none}
+.chat-start:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* the phone-style window */
+.chat{--blue:#0A84FF;--grey:#E9E9EB;
+  width:100%;max-width:520px;margin:30px auto 0;text-align:left;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Inter,sans-serif;
+  background:#fff;border-radius:28px;overflow:hidden;border:1px solid rgba(27,41,120,.1);
+  box-shadow:0 40px 80px -40px rgba(27,41,120,.55);
+  display:flex;flex-direction:column;animation:chatIn .5s cubic-bezier(.16,1,.3,1)}
+.chat[hidden]{display:none}
+@keyframes chatIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.chat-head{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 16px 12px;
+  background:rgba(246,246,248,.95);border-bottom:1px solid #e5e5ea}
+.chat-avatar{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:600;font-size:1rem;color:#fff;background:linear-gradient(180deg,#a5adbb,#858c98)}
+.chat-who{display:flex;flex-direction:column;align-items:center;line-height:1.25}
+.chat-who b{font-size:.82rem;font-weight:500;color:#000}
+.chat-who small{font-size:.7rem;color:#8e8e93}
+.chat-log{height:min(380px,52vh);overflow-y:auto;padding:16px 14px 10px;display:flex;flex-direction:column;gap:3px;scroll-behavior:smooth}
+
+/* bubbles with iMessage tails */
+.msg{position:relative;max-width:76%;padding:8px 13px;border-radius:19px;font-size:.97rem;line-height:1.35;
+  overflow-wrap:anywhere;white-space:pre-wrap;animation:pop .32s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.9)}to{opacity:1;transform:none}}
+.msg.in{align-self:flex-start;background:var(--grey);color:#000;transform-origin:left bottom}
+.msg.out{align-self:flex-end;background:var(--blue);color:#fff;transform-origin:right bottom}
+.msg.tail::before,.msg.tail::after{content:"";position:absolute;bottom:0;height:20px}
+.msg.in.tail::before{left:-7px;width:20px;background:var(--grey);border-bottom-right-radius:16px 14px}
+.msg.in.tail::after{left:-10px;width:10px;background:#fff;border-bottom-right-radius:10px}
+.msg.out.tail::before{right:-7px;width:20px;background:var(--blue);border-bottom-left-radius:16px 14px}
+.msg.out.tail::after{right:-10px;width:10px;background:#fff;border-bottom-left-radius:10px}
+.msg.in + .msg.out,.msg.out + .msg.in{margin-top:10px}
+.msg.error{background:#FFE5E3;color:#9f1d14}
+.msg.error.tail::before{background:#FFE5E3}
+.receipt{align-self:flex-end;margin:2px 4px 6px 0;font-size:.68rem;font-weight:500;color:#8e8e93}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;border-radius:19px;background:var(--grey);animation:pop .25s ease-out}
+.typing i{width:7px;height:7px;border-radius:50%;background:#8e8e93;animation:blink 1.2s infinite ease-in-out}
+.typing i:nth-child(2){animation-delay:.2s}
+.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
+
+/* input bar */
+.chat-bar{display:flex;align-items:flex-end;gap:8px;padding:8px 10px 12px;border-top:1px solid #f0f0f2;background:#fff}
+.chat-bar textarea{flex:1;min-width:0;resize:none;max-height:120px;font:inherit;font-size:1rem;line-height:1.3;color:#000;
+  padding:7px 14px;border-radius:19px;border:1px solid #d1d1d6;background:#fff;outline:none;
+  transition:border-color .2s ease,box-shadow .2s ease}
+.chat-bar textarea:focus{border-color:#a7c8f5;box-shadow:0 0 0 3px rgba(10,132,255,.18)}
+.chat-bar textarea::placeholder{color:#a1a1a6}
+.chat-bar textarea:disabled{background:#f6f6f8}
+.chat-send{flex:none;width:34px;height:34px;border-radius:50%;border:none;cursor:pointer;background:var(--blue);
+  display:flex;align-items:center;justify-content:center;transition:opacity .2s ease,transform .2s ease}
+.chat-send svg{width:18px;height:18px;stroke:#fff;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.chat-send:disabled{opacity:.35;cursor:default}
+.chat-send:not(:disabled):active{transform:scale(.92)}
+.chat-send:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.chat.done .chat-bar{display:none}
+.chat-log{height:min(340px,44vh)}
+@media (prefers-reduced-motion:reduce){ .chat,.msg,.typing,.typing i{animation:none!important} .chat-log{scroll-behavior:auto} }
 </style>
 </head>
 <body>
@@ -560,36 +631,30 @@ a{color:inherit}
       <footer class="contact reveal">
         <h2>Let's connect</h2>
 
-        <div class="contact-grid">
-          <!-- No server: on submit this opens the visitor's email app with the message filled in -->
-          <form class="contact-card glass" id="contact-form" novalidate>
-            <p class="contact-intro">Open to freelance projects, consulting, and CRM-related opportunities. Send a message — I usually reply within 24 hours.</p>
-            <div class="field-row">
-              <label class="field"><span>Name</span><input name="name" type="text" autocomplete="name" required></label>
-              <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
-            </div>
-            <label class="field"><span>Message</span><textarea name="message" rows="4" required></textarea></label>
+        <p class="contact-intro">Open to freelance projects, consulting, and CRM-related opportunities. Send a message — I usually reply within 24 hours.</p>
+
+        <button class="chat-start" type="button" id="chat-start" aria-controls="chat" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5 0 9 3.4 9 7.6s-4 7.6-9 7.6c-.9 0-1.8-.1-2.6-.3L5 20l1-3.6C4.2 15 3 13 3 10.6 3 6.4 7 3 12 3z"/></svg>
+          Start a conversation
+        </button>
+
+        <!-- iMessage-style chat: asks for first name, then email, then the message, and sends it through Web3Forms -->
+        <section class="chat" id="chat" aria-label="Message Dilshi" hidden>
+          <header class="chat-head">
+            <span class="chat-avatar" aria-hidden="true">DS</span>
+            <span class="chat-who"><b>Dilshi Sumedha</b><small>Usually replies within 24 hours</small></span>
+          </header>
+          <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-relevant="additions"></div>
+          <form class="chat-bar" id="chat-form" novalidate>
             <!-- spam trap: hidden from people, bots tick it and Web3Forms drops the message -->
             <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <button class="send" type="submit">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
-              <span class="send-label">Send Message</span>
+            <label class="sr-only" for="chat-input" id="chat-label">Your first name</label>
+            <textarea id="chat-input" rows="1" placeholder="iMessage" autocomplete="given-name" disabled></textarea>
+            <button class="chat-send" type="submit" aria-label="Send" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
             </button>
-            <p class="form-note" aria-live="polite"></p>
           </form>
-
-          <aside class="reach">
-            <p class="reach-label">Or reach me on</p>
-            <a class="reach-card glass" href="mailto:dilshisumedha17@gmail.com">
-              <span class="reach-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
-              <span class="reach-text"><small>Contact me via email:</small><b>dilshisumedha17@gmail.com</b></span>
-            </a>
-            <a class="reach-card glass" href="https://www.linkedin.com/in/dilshi-sumedha-8b233a220" target="_blank" rel="noopener">
-              <span class="reach-ic"><svg viewBox="0 0 24 24" aria-hidden="true" class="filled"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span>
-              <span class="reach-text"><small>LinkedIn</small><b>/in/dilshi-sumedha-8b233a220</b></span>
-            </a>
-          </aside>
-        </div>
+        </section>
 
         <style>.work-links{margin-top:clamp(28px,5vh,48px);display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:8px 10px;font-size:.85rem}.work-links span{color:var(--ink-faint);letter-spacing:.04em;margin-right:4px}.work-links a{color:var(--ink);text-decoration:none;padding:6px 14px;border:1px solid rgba(27,41,120,.18);border-radius:999px;transition:background .2s,border-color .2s}.work-links a:hover,.work-links a:focus-visible{background:rgba(132,205,238,.25);border-color:#84cdee}.work-links a[aria-current]{background:#1B2978;color:#fff;border-color:#1B2978;pointer-events:none}</style><nav class="work-links" aria-label="My portfolios"><span>More of my work</span><a href="https://dilshi-sumedha.github.io/crm-and-automation-specialist/" aria-current="page">CRM &amp; Automation</a><a href="https://dilshi-sumedha.github.io/Lead-generation-specialist/">Lead Generation</a><a href="https://dilshi-sumedha.github.io/Email-marketing/">Email Marketing</a><a href="https://dilshi-sumedha.github.io/Marketing-Automation/">Marketing Automation</a></nav>
         <p class="foot">© 2026 Dilshi Sumedha · CRM &amp; Automation Specialist</p>
@@ -663,55 +728,127 @@ a{color:inherit}
     document.querySelector('.deck').addEventListener('scroll', hide, {passive:true});
   })();
 
-  /* contact form: sends name, email and message to Web3Forms, which emails them to the inbox
-     tied to the access key (free plan). The key is meant to be public, so it is fine in page code.
-     Until a key is set, the form falls back to opening the visitor's email app. */
+  /* contact chat: an iMessage-style conversation that asks for first name, email and message,
+     then sends them to Web3Forms, which emails them to the inbox tied to the access key (free plan).
+     The key is meant to be public, so it is fine in page code. */
   (function(){
     var WEB3FORMS_KEY = 'e1990bd0-90bc-4c83-8b69-b58bbb3be46f';
     var INBOX = 'dilshisumedha17@gmail.com';
-    var form = document.getElementById('contact-form');
-    if(!form) return;
-    var note = form.querySelector('.form-note');
-    var btn = form.querySelector('.send');
-    var label = btn.querySelector('.send-label');
-    function say(text, kind){ note.textContent = text; note.dataset.state = kind || ''; }
+    var start = document.getElementById('chat-start'), chat = document.getElementById('chat');
+    var log = document.getElementById('chat-log'), form = document.getElementById('chat-form');
+    var input = document.getElementById('chat-input'), label = document.getElementById('chat-label');
+    var send = form && form.querySelector('.chat-send');
+    if(!start || !chat || !form) return;
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var data = {}, step = null, busy = false;
+
+    var steps = {
+      name:    {label:'Your first name', placeholder:'Your first name', type:'text', ac:'given-name', mode:'text'},
+      email:   {label:'Your email address', placeholder:'Your email', type:'email', ac:'email', mode:'email'},
+      message: {label:'Your message', placeholder:'iMessage', type:'text', ac:'off', mode:'text'}
+    };
+
+    function scroll(){ log.scrollTop = log.scrollHeight; }
+    function bubble(text, side, extra){
+      var last = log.lastElementChild;
+      if(last && last.classList.contains('msg') && last.classList.contains(side)) last.classList.remove('tail');
+      var b = document.createElement('div');
+      b.className = 'msg ' + side + ' tail' + (extra ? ' ' + extra : '');
+      b.textContent = text;
+      log.appendChild(b); scroll(); return b;
+    }
+    function receipt(text){
+      var r = log.querySelector('.receipt'); if(r) r.remove();
+      r = document.createElement('div'); r.className = 'receipt'; r.textContent = text;
+      log.appendChild(r); scroll(); return r;
+    }
+    /* show the typing dots for a moment, then Dilshi's bubble */
+    function say(text, extra){
+      return new Promise(function(done){
+        var t = document.createElement('div');
+        t.className = 'typing'; t.setAttribute('aria-hidden','true'); t.innerHTML = '<i></i><i></i><i></i>';
+        log.appendChild(t); scroll();
+        setTimeout(function(){ t.remove(); bubble(text, 'in', extra); done(); }, calm ? 150 : 650 + Math.min(text.length * 12, 700));
+      });
+    }
+    function ask(name){
+      step = name; var c = steps[name];
+      label.textContent = c.label; input.placeholder = c.placeholder;
+      input.setAttribute('autocomplete', c.ac); input.setAttribute('inputmode', c.mode);
+      input.disabled = false; input.value = ''; grow(); update(); input.focus({preventScroll:true});
+    }
+    function lock(){ input.disabled = true; send.disabled = true; }
+    function update(){ send.disabled = input.disabled || !input.value.trim(); }
+    function grow(){ input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; }
+
+    start.addEventListener('click', function(){
+      start.hidden = true; start.setAttribute('aria-expanded','true'); chat.hidden = false;
+      lock();
+      say('Hi there! 👋 Thanks for stopping by.')
+        .then(function(){ return say("What's your first name?"); })
+        .then(function(){ ask('name'); });
+    });
+
+    input.addEventListener('input', function(){ grow(); update(); });
+    input.addEventListener('keydown', function(e){
+      /* Enter sends, Shift+Enter adds a new line in the message */
+      if(e.key === 'Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit',{cancelable:true})); }
+    });
 
     form.addEventListener('submit', function(e){
       e.preventDefault();
-      if(!form.reportValidity()) return;
-      var name = form.name.value.trim(), email = form.email.value.trim(), msg = form.message.value.trim();
-      var subject = 'New portfolio message from ' + name;
+      var v = input.value.trim();
+      if(!v || busy || input.disabled) return;
+      bubble(v, 'out'); lock();
 
-      if(WEB3FORMS_KEY.indexOf('YOUR_') === 0){
-        window.location.href = 'mailto:' + INBOX + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(msg + '\n\n' + name + ' (' + email + ')');
-        say('Opening your email app. If nothing happens, email ' + INBOX + ' directly.');
-        return;
+      if(step === 'name'){
+        data.name = v.split(/\s+/)[0];
+        say('Nice to meet you, ' + data.name + '!')
+          .then(function(){ return say("What's the best email to reach you?"); })
+          .then(function(){ ask('email'); });
+      } else if(step === 'email'){
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){
+          say("Hmm, that email doesn't look quite right. Mind checking it?").then(function(){ ask('email'); });
+          return;
+        }
+        data.email = v;
+        say('Thanks!')
+          .then(function(){ return say('Go ahead and write your message, and feel free to share as much as you like.'); })
+          .then(function(){ ask('message'); });
+      } else if(step === 'message'){
+        data.message = v; deliver();
       }
+    });
 
-      btn.disabled = true; label.textContent = 'Sending…'; say('');
+    function deliver(){
+      busy = true;
+      var r = receipt('Sending…');
       fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
-          subject: subject,
+          subject: 'New portfolio message from ' + data.name,
           from_name: 'CRM & Automation portfolio',
-          name: name, email: email, message: msg,
-          replyto: email,
+          name: data.name, email: data.email, message: data.message,
+          replyto: data.email,
           botcheck: form.botcheck.checked
         })
       })
-      .then(function(r){ return r.json().catch(function(){ return {success:false}; }); })
+      .then(function(res){ return res.json().catch(function(){ return {success:false}; }); })
       .then(function(res){
         if(!res.success) throw new Error(res.message || 'failed');
-        form.reset();
-        say('Thanks, ' + name.split(' ')[0] + '! Your message is on its way. I usually reply within 24 hours.', 'ok');
+        r.textContent = 'Delivered';
+        return say('Thanks, ' + data.name + '! Your message is on its way. I usually reply within 24 hours.')
+          .then(function(){ chat.classList.add('done'); });
       })
       .catch(function(){
-        say('Sorry, that didn\'t send. Please try again, or email ' + INBOX + ' directly.', 'error');
+        r.textContent = 'Not delivered';
+        return say("Sorry, that didn't send. Tap send to try again, or email me at " + INBOX + '.', 'error')
+          .then(function(){ step = 'message'; input.disabled = false; input.value = data.message; grow(); update(); input.focus({preventScroll:true}); });
       })
-      .then(function(){ btn.disabled = false; label.textContent = 'Send Message'; });
-    });
+      .then(function(){ busy = false; });
+    }
   })();
 
   /* headline: wrap every character in its own span with a stepped delay, keeping words and the
